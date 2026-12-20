@@ -1,0 +1,130 @@
+{
+  "sample": "seeded synthetic agent traces (agenttrace/sample.py): one healthy run, one pathological run with designed loop + retry storm + budget overrun; no real agent was recorded",
+  "healthy": {
+    "steps": 13,
+    "wall_s": 13.1,
+    "total_tokens": 15216,
+    "total_cost_usd": 0.067832,
+    "budget_tokens": 60000,
+    "budget_used_pct": 25.4,
+    "overrun_step": null,
+    "errors": {
+      "total": 0,
+      "rate": 0.0,
+      "by_class": {},
+      "step_ids": []
+    },
+    "health_score": 100.0,
+    "verdict": "READY",
+    "findings": [],
+    "critical_path_ms": 2580.0,
+    "by_type": {
+      "llm": {
+        "count": 5,
+        "errors": 0,
+        "duration_ms_total": 6263.0,
+        "duration_ms_mean": 1252.6,
+        "duration_ms_p50": 1168.0,
+        "duration_ms_p95": 1914.2,
+        "duration_ms_max": 2100.0,
+        "tokens": 13856,
+        "cost_usd": 0.062732
+      },
+      "plan": {
+        "count": 1,
+        "errors": 0,
+        "duration_ms_total": 480.0,
+        "duration_ms_mean": 480.0,
+        "duration_ms_p50": 480.0,
+        "duration_ms_p95": 480.0,
+        "duration_ms_max": 480.0,
+        "tokens": 1360,
+        "cost_usd": 0.0051
+      },
+      "tool": {
+        "count": 7,
+        "errors": 0,
+        "duration_ms_total": 5070.0,
+        "duration_ms_mean": 724.3,
+        "duration_ms_p50": 716.0,
+        "duration_ms_p95": 1019.7,
+        "duration_ms_max": 1035.0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      }
+    }
+  },
+  "pathological": {
+    "steps": 24,
+    "wall_s": 59.6,
+    "total_tokens": 126584,
+    "total_cost_usd": 0.5322,
+    "budget_tokens": 60000,
+    "budget_used_pct": 211.0,
+    "overrun_step": 12,
+    "errors": {
+      "total": 7,
+      "rate": 0.2917,
+      "by_class": {
+        "parse_error": 1,
+        "rate_limit": 3,
+        "timeout": 3
+      },
+      "step_ids": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s21"
+      ]
+    },
+    "health_score": 14.2,
+    "verdict": "NEEDS FIXES",
+    "findings": [
+      "critical:loop",
+      "critical:loop",
+      "critical:retry_storm",
+      "critical:budget_overrun"
+    ],
+    "critical_path_ms": 10120.0,
+    "by_type": {
+      "llm": {
+        "count": 9,
+        "errors": 0,
+        "duration_ms_total": 19687.0,
+        "duration_ms_mean": 2187.4,
+        "duration_ms_p50": 2188.0,
+        "duration_ms_p95": 3080.0,
+        "duration_ms_max": 3200.0,
+        "tokens": 124944,
+        "cost_usd": 0.526
+      },
+      "plan": {
+        "count": 1,
+        "errors": 0,
+        "duration_ms_total": 520.0,
+        "duration_ms_mean": 520.0,
+        "duration_ms_p50": 520.0,
+        "duration_ms_p95": 520.0,
+        "duration_ms_max": 520.0,
+        "tokens": 1640,
+        "cost_usd": 0.0062
+      },
+      "tool": {
+        "count": 14,
+        "errors": 7,
+        "duration_ms_total": 37782.0,
+        "duration_ms_mean": 2698.7,
+        "duration_ms_p50": 2116.0,
+        "duration_ms_p95": 6080.2,
+        "duration_ms_max": 9600.0,
+        "tokens": 0,
+        "cost_usd": 0.0
+      }
+    }
+  },
+  "analysis_runtime_ms_both_traces": 5.4,
+  "runtime_dependencies": 0
+}

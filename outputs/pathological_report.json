@@ -1,0 +1,327 @@
+{
+  "run_id": "synthetic-pathological-001",
+  "agent": "research-agent",
+  "synthetic": true,
+  "steps": 24,
+  "wall_ms": 59593.0,
+  "total_tokens": 126584,
+  "total_cost_usd": 0.5322,
+  "health_score": 14.2,
+  "verdict": "NEEDS FIXES",
+  "deductions": [
+    {
+      "kind": "budget_overrun",
+      "points": 20
+    },
+    {
+      "kind": "loop",
+      "points": 40
+    },
+    {
+      "kind": "retry_storm",
+      "points": 20
+    },
+    {
+      "kind": "error_rate",
+      "points": 5.8
+    }
+  ],
+  "findings": [
+    {
+      "kind": "loop",
+      "severity": "critical",
+      "message": "Tool 'crm_api' called 6x with identical arguments (endpoint='/v2/customers?limit=500'); repeats wasted 16,958 ms and $0.0000.",
+      "fix": "Memoise 'crm_api' results per argument set, or add a no-progress guard: if the same tool+args repeats, force the planner to change strategy or stop.",
+      "step_ids": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ]
+    },
+    {
+      "kind": "loop",
+      "severity": "critical",
+      "message": "Tool 'search_web' called 6x with identical arguments (query='agent observability best practices'); repeats wasted 6,574 ms and $0.0000.",
+      "fix": "Memoise 'search_web' results per argument set, or add a no-progress guard: if the same tool+args repeats, force the planner to change strategy or stop.",
+      "step_ids": [
+        "s3",
+        "s5",
+        "s7",
+        "s9",
+        "s11",
+        "s13"
+      ]
+    },
+    {
+      "kind": "retry_storm",
+      "severity": "critical",
+      "message": "Tool 'crm_api' failed 6x (6 within 30s; classes: {'timeout': 3, 'rate_limit': 3}). Retries are burning latency and budget without backoff.",
+      "fix": "Cap retries on 'crm_api' (e.g. 3) with exponential backoff + jitter, add a circuit breaker, and surface the failure to the planner instead of retrying blind.",
+      "step_ids": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ]
+    },
+    {
+      "kind": "budget_overrun",
+      "severity": "critical",
+      "message": "Budget exceeded: 126,584 tokens vs cap 60,000 (211.0%), first crossed at step #12 (s12); cost $0.5322 vs cap $0.25.",
+      "fix": "Enforce a hard token/cost budget in the agent loop with a soft warning at 80%, summarise or truncate tool outputs before they re-enter the context, and stop or degrade gracefully at the cap instead of discovering it after.",
+      "step_ids": [
+        "s12"
+      ]
+    }
+  ],
+  "by_type": {
+    "llm": {
+      "count": 9,
+      "errors": 0,
+      "duration_ms_total": 19687.0,
+      "duration_ms_mean": 2187.4,
+      "duration_ms_p50": 2188.0,
+      "duration_ms_p95": 3080.0,
+      "duration_ms_max": 3200.0,
+      "tokens": 124944,
+      "cost_usd": 0.526
+    },
+    "plan": {
+      "count": 1,
+      "errors": 0,
+      "duration_ms_total": 520.0,
+      "duration_ms_mean": 520.0,
+      "duration_ms_p50": 520.0,
+      "duration_ms_p95": 520.0,
+      "duration_ms_max": 520.0,
+      "tokens": 1640,
+      "cost_usd": 0.0062
+    },
+    "tool": {
+      "count": 14,
+      "errors": 7,
+      "duration_ms_total": 37782.0,
+      "duration_ms_mean": 2698.7,
+      "duration_ms_p50": 2116.0,
+      "duration_ms_p95": 6080.2,
+      "duration_ms_max": 9600.0,
+      "tokens": 0,
+      "cost_usd": 0.0
+    }
+  },
+  "by_tool": {
+    "crm_api": {
+      "count": 6,
+      "errors": 6,
+      "duration_ms_total": 20381.0,
+      "duration_ms_mean": 3396.8,
+      "duration_ms_p50": 3489.0,
+      "duration_ms_p95": 4035.2,
+      "duration_ms_max": 4185.0,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    "fetch_page": {
+      "count": 1,
+      "errors": 0,
+      "duration_ms_total": 9600.0,
+      "duration_ms_mean": 9600.0,
+      "duration_ms_p50": 9600.0,
+      "duration_ms_p95": 9600.0,
+      "duration_ms_max": 9600.0,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    "parse_json": {
+      "count": 1,
+      "errors": 1,
+      "duration_ms_total": 140.0,
+      "duration_ms_mean": 140.0,
+      "duration_ms_p50": 140.0,
+      "duration_ms_p95": 140.0,
+      "duration_ms_max": 140.0,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    "search_web": {
+      "count": 6,
+      "errors": 0,
+      "duration_ms_total": 7661.0,
+      "duration_ms_mean": 1276.8,
+      "duration_ms_p50": 1267.5,
+      "duration_ms_p95": 1528.8,
+      "duration_ms_max": 1563.0,
+      "tokens": 0,
+      "cost_usd": 0.0
+    }
+  },
+  "budget": {
+    "budget_tokens": 60000,
+    "budget_usd": 0.25,
+    "total_tokens": 126584,
+    "total_cost_usd": 0.5322,
+    "series": [
+      {
+        "step_id": "s1",
+        "cumulative_tokens": 1640,
+        "cumulative_cost_usd": 0.0062
+      },
+      {
+        "step_id": "s2",
+        "cumulative_tokens": 5054,
+        "cumulative_cost_usd": 0.0222
+      },
+      {
+        "step_id": "s3",
+        "cumulative_tokens": 5054,
+        "cumulative_cost_usd": 0.0222
+      },
+      {
+        "step_id": "s4",
+        "cumulative_tokens": 11003,
+        "cumulative_cost_usd": 0.0492
+      },
+      {
+        "step_id": "s5",
+        "cumulative_tokens": 11003,
+        "cumulative_cost_usd": 0.0492
+      },
+      {
+        "step_id": "s6",
+        "cumulative_tokens": 19530,
+        "cumulative_cost_usd": 0.0872
+      },
+      {
+        "step_id": "s7",
+        "cumulative_tokens": 19530,
+        "cumulative_cost_usd": 0.0872
+      },
+      {
+        "step_id": "s8",
+        "cumulative_tokens": 30730,
+        "cumulative_cost_usd": 0.1362
+      },
+      {
+        "step_id": "s9",
+        "cumulative_tokens": 30730,
+        "cumulative_cost_usd": 0.1362
+      },
+      {
+        "step_id": "s10",
+        "cumulative_tokens": 44477,
+        "cumulative_cost_usd": 0.1962
+      },
+      {
+        "step_id": "s11",
+        "cumulative_tokens": 44477,
+        "cumulative_cost_usd": 0.1962
+      },
+      {
+        "step_id": "s12",
+        "cumulative_tokens": 60954,
+        "cumulative_cost_usd": 0.2672
+      },
+      {
+        "step_id": "s13",
+        "cumulative_tokens": 60954,
+        "cumulative_cost_usd": 0.2672
+      },
+      {
+        "step_id": "s14",
+        "cumulative_tokens": 60954,
+        "cumulative_cost_usd": 0.2672
+      },
+      {
+        "step_id": "s15",
+        "cumulative_tokens": 60954,
+        "cumulative_cost_usd": 0.2672
+      },
+      {
+        "step_id": "s16",
+        "cumulative_tokens": 60954,
+        "cumulative_cost_usd": 0.2672
+      },
+      {
+        "step_id": "s17",
+        "cumulative_tokens": 60954,
+        "cumulative_cost_usd": 0.2672
+      },
+      {
+        "step_id": "s18",
+        "cumulative_tokens": 60954,
+        "cumulative_cost_usd": 0.2672
+      },
+      {
+        "step_id": "s19",
+        "cumulative_tokens": 60954,
+        "cumulative_cost_usd": 0.2672
+      },
+      {
+        "step_id": "s20",
+        "cumulative_tokens": 81364,
+        "cumulative_cost_usd": 0.3492
+      },
+      {
+        "step_id": "s21",
+        "cumulative_tokens": 81364,
+        "cumulative_cost_usd": 0.3492
+      },
+      {
+        "step_id": "s22",
+        "cumulative_tokens": 103304,
+        "cumulative_cost_usd": 0.4382
+      },
+      {
+        "step_id": "s23",
+        "cumulative_tokens": 103304,
+        "cumulative_cost_usd": 0.4382
+      },
+      {
+        "step_id": "s24",
+        "cumulative_tokens": 126584,
+        "cumulative_cost_usd": 0.5322
+      }
+    ],
+    "overrun_step_id": "s12",
+    "overrun_index": 12,
+    "projected_overrun_step": 12,
+    "tokens_per_step": 5274.3,
+    "token_budget_exceeded": true,
+    "usd_budget_exceeded": true,
+    "budget_used_pct": 211.0
+  },
+  "errors": {
+    "total": 7,
+    "rate": 0.2917,
+    "by_class": {
+      "parse_error": 1,
+      "rate_limit": 3,
+      "timeout": 3
+    },
+    "step_ids": [
+      "s14",
+      "s15",
+      "s16",
+      "s17",
+      "s18",
+      "s19",
+      "s21"
+    ]
+  },
+  "critical_path": {
+    "step_ids": [
+      "s1",
+      "s23"
+    ],
+    "duration_ms": 10120.0,
+    "names": [
+      "plan_task",
+      "fetch_page"
+    ]
+  }
+}
