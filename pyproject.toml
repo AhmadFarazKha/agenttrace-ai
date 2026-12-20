@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenttrace-ai"
+version = "1.0.0"
+description = "LLM agent run debugger / observability utility: loop and cycle detection, retry storms, cost and latency breakdown with percentiles, token-budget burn-down with projected overrun, error classification, critical path, documented health score. Pure Python stdlib."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Faraz Khan" }]
+keywords = [
+    "llm-agents",
+    "agent-observability",
+    "ai-automation",
+    "llmops",
+    "tracing",
+    "debugging",
+    "python",
+]
+# The analyser itself has zero runtime dependencies (pure stdlib).
+dependencies = []
+
+[project.optional-dependencies]
+demo = ["Pillow>=10"]
+
+[project.scripts]
+agenttrace = "agenttrace.cli:main"
+
+[tool.setuptools]
+packages = ["agenttrace"]
